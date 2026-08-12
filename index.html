@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="ku">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>❤️</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    background: linear-gradient(135deg, #ffe1ed, #fff7fa);
+    font-family: Arial, sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+}
+
+.container {
+    width: 100%;
+    text-align: center;
+}
+
+h1 {
+    color: #ff4f87;
+    font-size: 27px;
+    margin: 10px 20px 20px;
+}
+
+.photo {
+    width: 280px;
+    height: 280px;
+    object-fit: contain;
+    border-radius: 25px;
+    transition: 0.4s;
+}
+
+.buttons {
+    margin-top: 25px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+}
+
+button {
+    border: none;
+    border-radius: 15px;
+    padding: 14px 25px;
+    font-size: 20px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+#yes {
+    background: #ff4f87;
+    color: white;
+    position: relative;
+    z-index: 10;
+}
+
+#no {
+    background: #777;
+    color: white;
+}
+
+.heart {
+    position: fixed;
+    pointer-events: none;
+    animation: float 3s linear forwards;
+}
+
+@keyframes float {
+    0% {
+        transform: translateY(0) scale(1);
+        opacity: 1;
+    }
+
+    100% {
+        transform: translateY(-100vh) scale(1.5);
+        opacity: 0;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1 id="question">
+         🫦 گانێکم بەرێ 💋
+    </h1>
+
+    <img id="photo" class="photo" src="1.jpg">
+
+    <div class="buttons">
+
+        <button id="yes">
+            بەڵێ ❤️
+        </button>
+
+        <button id="no">
+            نەخێر 😢
+        </button>
+
+    </div>
+
+</div>
+
+<script>
+
+const images = [
+    "1.jpg",
+    "2.jpg",
+    "3.jpg",
+    "4.gif",
+    "5.jpg",
+    "6.gif",
+    "7.jpg",
+    "8.gif",
+    "9.jpg",
+    "10.gif"
+];
+
+let imageNumber = 0;
+let yesSize = 20;
+
+const photo = document.getElementById("photo");
+const yes = document.getElementById("yes");
+const no = document.getElementById("no");
+const question = document.getElementById("question");
+
+
+// ❌ کاتێک نەخێر دەکرێت
+no.addEventListener("click", function() {
+
+    // وێنەکە بگۆڕە
+    imageNumber++;
+
+    if (imageNumber >= images.length) {
+        imageNumber = 0;
+    }
+
+    photo.src = images[imageNumber];
+
+
+    // بەڵێ گەورەتر بکە
+    yesSize += 7;
+
+    yes.style.fontSize = yesSize + "px";
+
+    yes.style.padding =
+        (10 + yesSize / 3) + "px " +
+        (20 + yesSize / 2) + "px";
+
+
+    // نەخێر بگوازەوە بۆ شوێنێکی تر
+    const maxX = window.innerWidth - no.offsetWidth - 10;
+    const maxY = window.innerHeight - no.offsetHeight - 10;
+
+    const x = Math.max(5, Math.random() * maxX);
+    const y = Math.max(5, Math.random() * maxY);
+
+    no.style.position = "fixed";
+    no.style.left = x + "px";
+    no.style.top = y + "px";
+
+
+    // دڵ زیاد بکە
+    createHeart();
+});
+
+
+// ❤️ کاتێک بەڵێ دەکرێت
+yes.addEventListener("click", function() {
+
+    question.innerHTML = "ئایسە وەسەر چاوو👙";
+
+    photo.src = "10.gif";
+
+    no.style.display = "none";
+
+    yes.innerHTML = " ووفف لەوقنە تەسکە 🍆";
+
+    yes.style.fontSize = "28px";
+
+    for (let i = 0; i < 20; i++) {
+        setTimeout(createHeart, i * 120);
+    }
+});
+
+
+// ❤️ دروستکردنی دڵ
+function createHeart() {
+
+    const heart = document.createElement("div");
+
+    heart.className = "heart";
+    heart.innerHTML = "❤️";
+
+    heart.style.left =
+        Math.random() * 100 + "vw";
+
+    heart.style.bottom = "-30px";
+
+    heart.style.fontSize =
+        (18 + Math.random() * 25) + "px";
+
+    document.body.appendChild(heart);
+
+    setTimeout(function() {
+        heart.remove();
+    }, 3000);
+}
+
+</script>
+
+</body>
+</html>
